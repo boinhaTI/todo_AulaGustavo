@@ -1,4 +1,5 @@
 import { Plus } from "lucide-react";
+import Modal from "../Modal";
 
 export default function Header() {
   return (
@@ -12,6 +13,8 @@ export default function Header() {
           <Plus />
           Nova Tarefa
         </button>
+
+        <Modal />
     </header>
   );
 }
