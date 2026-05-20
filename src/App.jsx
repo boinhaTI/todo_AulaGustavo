@@ -3,6 +3,7 @@ import Card from "./components/Card";
 import Filter from "./components/Filter";
 import Header from "./components/Header";
 import Task from "./components/Task";
+import { criarTarefa } from "./services/api";
 
 export default function App() {
   const [tarefas, setTarefas] = useState([]);
@@ -10,13 +11,7 @@ export default function App() {
   const [titulo, setTitulo] = useState("");
   const [descricao, setDescricao] = useState("");
 
-  const tarefa = {
-    titulo: "Estudar react",
-    descricao: "Estudar componentes do react",
-    status: "pendente"
-  }
-
-  function adicionarTarefa() {
+  async function adicionarTarefa() {
     if (titulo.trim() === "" || descricao.trim() === "") {
       alert("Por favor, preencha os campos!")
       return;
@@ -30,10 +25,16 @@ export default function App() {
       concluida: false
     }
 
-    setTarefas((tarefasAtuais) => [...tarefasAtuais, novaTarefa])
-    setTitulo("");
-    setDescricao("");
-    toggleModal(false);
+    try {
+      const tarefaCriada = await criarTarefa(novaTarefa)
+
+      setTarefas((tarefasAtuais) => [...tarefasAtuais, novaTarefa])
+      setTitulo("");
+      setDescricao("");
+      toggleModal(false);
+    } catch (error) {
+      console.error("Erro ao adicionar tarefa: ", error);
+    }
   }
 
   return (
@@ -54,7 +55,9 @@ export default function App() {
       </div>
       <Filter/>
       <div className="flex flex-col gap-2 mt-4">
-          <Task tarefa={tarefa} />
+        {tarefas.map((tarefa) => (
+            <Task key={tarefa.id} tarefa={tarefa} />
+        ))}
       </div>
     </>
   )
