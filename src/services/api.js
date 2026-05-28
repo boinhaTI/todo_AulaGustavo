@@ -22,9 +22,35 @@ export async function criarTarefa(tarefa) {
 
   if (!response.ok) {
     throw new Error("Erro ao criar tarefa");
-    return;
   }
 
   const data = await response.json();
   return data;
+}
+
+export async function atualizarTarefa(id, dadosAtualizados) {
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(dadosAtualizados)
+  });
+
+  if (!response.ok) {
+    throw new Error("Erro ao atualizar tarefa");
+  }
+
+  const data = await response.json();
+  return data;
+}
+
+export async function deletarTarefa(id) {
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: "DELETE"
+  });
+
+  if (!response.ok) {
+    throw new Error("Erro ao deletar tarefa");
+  }
 }

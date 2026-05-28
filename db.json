@@ -1,18 +1,32 @@
 {
   "tarefas": [
     {
-      "id": "LK_X6CnYcD8",
-      "titulo": "teste",
-      "descricao": "teste",
-      "status": "pendente",
-      "concluida": false
+      "id": "u22_1J2R1GA",
+      "titulo": "Aula de Erlon",
+      "descricao": "Proxima semana",
+      "status": "concluida",
+      "concluida": true
     },
     {
-      "id": "DgKPv3-ed8U",
-      "titulo": "sfdfdf",
-      "descricao": "dfdfdsfds",
-      "status": "pendente",
-      "concluida": false
+      "id": "EAwK4RcR5lc",
+      "titulo": "Teste",
+      "descricao": "teste",
+      "status": "concluida",
+      "concluida": true
+    },
+    {
+      "id": "AIqKEwmtfdw",
+      "titulo": "teste2",
+      "descricao": "teste2",
+      "status": "concluida",
+      "concluida": true
+    },
+    {
+      "id": "RrfAAtbJKjs",
+      "titulo": "Trabalho",
+      "descricao": "trabalho",
+      "status": "concluida",
+      "concluida": true
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
